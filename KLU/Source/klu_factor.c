@@ -468,6 +468,14 @@ KLU_numeric *KLU_factor         /* returns NULL if error, or a valid
     Numeric->Ulen = KLU_malloc (n, sizeof (Int), Common) ;
 
     Numeric->LUsize = KLU_malloc (nblocks, sizeof (size_t), Common) ;
+    if (Numeric->LUsize != NULL)
+    {
+        /* singleton blocks have no LU factors, so their size stays zero */
+        for (k = 0 ; k < nblocks ; k++)
+        {
+            Numeric->LUsize [k] = 0 ;
+        }
+    }
 
     Numeric->LUbx = KLU_malloc (nblocks, sizeof (Unit *), Common) ;
     if (Numeric->LUbx != NULL)
